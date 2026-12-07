@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="乘法奇趣岛 · 面向6-9岁儿童的低压力九九乘法口诀趣味探险游戏，理解优先于死记，点亮45颗核心口诀星。" />
+  <title>乘法奇趣岛 · 九九乘法口诀趣味探险</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%233B8C7E'/><text x='50' y='68' font-size='56' text-anchor='middle'>🏝️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Nunito+Sans:wght@400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F0',
+            ivory: '#FFFDF9',
+            sage: '#E8F2EA',
+            sageDark: '#D1E3D6',
+            tealMain: '#2E8273',
+            tealDark: '#176659',
+            tealLight: '#E1F3EE',
+            amberWarm: '#E99B53',
+            amberDark: '#C4742C',
+            amberLight: '#FDF1E4',
+            mistBlue: '#4C81AC',
+            mistLight: '#E7F1F9',
+            coralSoft: '#E27D63',
+            coralLight: '#FCEEE9',
+            inkMain: '#28403A',
+            inkMuted: '#637C75'
+          },
+          borderRadius: {
+            '2xl': '1.25rem',
+            '3xl': '1.65rem',
+            '4xl': '2rem'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Stitch Warm Lagoon Montessori Design System */
+    body {
+      font-family: "Nunito Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: #FAF7F0;
+      color: #28403A;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-headline {
+      font-family: "Quicksand", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+
+    /* 柔和自然岛屿水彩背景 */
+    .island-bg {
+      background-color: #FAF7F0;
+      background-image:
+        radial-gradient(circle at 10% 14%, rgba(225, 243, 238, 0.9) 0%, transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(232, 242, 234, 0.9) 0%, transparent 44%),
+        radial-gradient(circle at 82% 12%, rgba(253, 241, 228, 0.78) 0%, transparent 34%);
+    }
+
+    /* Stitch 蒙氏木质触感卡片 */
+    .montessori-card {
+      background-color: #FFFDF9;
+      border: 2px solid #D7E6DC;
+      border-radius: 1.65rem;
+      box-shadow: 0 5px 0 0 rgba(196, 211, 200, 0.58), 0 12px 24px -8px rgba(23, 102, 89, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .montessori-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: #2E8273;
+      box-shadow: 0 8px 0 0 rgba(182, 208, 195, 0.65), 0 16px 28px -8px rgba(23, 102, 89, 0.13);
+    }
+
+    /* 立体圆润儿童大按钮 */
+    .btn-chunky-teal {
+      background-color: #2E8273;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #1B5C50;
+      transition: all 0.13s ease;
+    }
+    .btn-chunky-teal:hover { background-color: #369282; }
+    .btn-chunky-teal:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1B5C50;
+    }
+
+    .btn-chunky-amber {
+      background-color: #E99B53;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #C4742C;
+      transition: all 0.13s ease;
+    }
+    .btn-chunky-amber:hover { background-color: #F0A660; }
+    .btn-chunky-amber:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #C4742C;
+    }
+
+    .btn-chunky-blue {
+      background-color: #4C81AC;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #346084;
+      transition: all 0.13s ease;
+    }
+    .btn-chunky-blue:hover { background-color: #598FB9; }
+    .btn-chunky-blue:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #346084;
+    }
+
+    .btn-chunky-white {
+      background-color: #FFFDF9;
+      color: #28403A;
+      border: 2px solid #D5E4DA;
+      box-shadow: 0 3px 0 #D5E4DA;
+      transition: all 0.13s ease;
+    }
+    .btn-chunky-white:hover {
+      border-color: #2E8273;
+      background-color: #F4FBF8;
+    }
+    .btn-chunky-white:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D5E4DA;
+    }
+
+    /* 温和动画 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes rippleWave {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0.15; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .conch-wave { animation: rippleWave 1.6s ease-out infinite; }
+
+    .array-rotatable {
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F0; }
+    ::-webkit-scrollbar-thumb { background: #CFE3D4; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2E8273; }
+  </style>
+</head>
+<body class="island-bg min-h-screen flex flex-col">
+
+  <!-- 顶部状态与激励导航栏 -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b-2 border-sageDark px-3 sm:px-6 py-3 shadow-xs">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <!-- 品牌 Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainTab('map')">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealMain to-tealDark flex items-center justify-center text-white text-xl shadow-sm">
+          🏝️
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-tealDark leading-tight">
+              乘法奇趣岛
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-tealLight text-tealDark text-xs font-bold">
+              理解优先 · 快乐点亮45颗口诀星
+            </span>
+          </div>
+          <p class="text-xs text-inkMuted md:hidden">快乐点亮45颗口诀星</p>
+        </div>
+      </div>
+
+      <!-- 核心儿童成长激励指标 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div class="bg-ivory border-2 border-sageDark rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-2xs" title="已掌握的核心口诀星">
+          <span class="text-base">⭐</span>
+          <div class="text-xs sm:text-sm font-bold text-inkMain">
+            <span id="stat-stars">0</span><span class="text-inkMuted font-normal">/45 星</span>
+          </div>
+        </div>
+
+        <div class="bg-ivory border-2 border-sageDark rounded-2xl px-3 py-1.5 flex items-center gap-1.5 shadow-2xs" title="已通关的岛屿徽章">
+          <span class="text-base">🏅</span>
+          <div class="text-xs sm:text-sm font-bold text-inkMain">
+            <span id="stat-badges">0</span><span class="text-inkMuted font-normal">/6 徽章</span>
+          </div>
+        </div>
+
+        <div class="bg-sage/85 border-2 border-sageDark rounded-2xl px-3 py-1.5 flex items-center gap-2 shadow-2xs" title="每日轻松练习15题完成微打卡">
+          <span class="text-base" id="daily-check-icon">🌱</span>
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-inkMain">
+              <span>今日微打卡</span>
+              <span><span id="stat-daily-count">0</span>/15题</span>
+            </div>
+            <div class="w-24 h-2 bg-ivory rounded-full overflow-hidden mt-0.5">
+              <div id="stat-daily-bar" class="h-full bg-tealMain rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="btn-toggle-voice" onclick="toggleVoice()" class="w-10 h-10 rounded-full bg-ivory border-2 border-sageDark flex items-center justify-center text-tealMain hover:bg-tealLight transition" title="中文口诀语音朗读开关"></button>
+          <button id="btn-toggle-sfx" onclick="toggleSfx()" class="w-10 h-10 rounded-full bg-ivory border-2 border-sageDark flex items-center justify-center text-amberWarm hover:bg-amberLight transition" title="温和音效开关"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主导航标签栏 -->
+    <div class="max-w-6xl mx-auto mt-3 flex flex-wrap items-center gap-2">
+      <button id="tab-btn-map" onclick="switchMainTab('map')" class="nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-tealMain text-white shadow-sm">
+        <span>🗺️</span> 闯关奇趣岛
+      </button>
+      <button id="tab-btn-wall" onclick="switchMainTab('wall')" class="nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-ivory text-inkMain border-2 border-sageDark hover:border-tealMain">
+        <span>🔮</span> 魔法对称探索墙
+      </button>
+      <button id="tab-btn-playground" onclick="switchMainTab('playground')" class="nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-ivory text-inkMain border-2 border-sageDark hover:border-tealMain">
+        <span>🎪</span> 自由游乐场 (5大玩法)
+      </button>
+      <button id="tab-btn-parent" onclick="switchMainTab('parent')" class="nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-ivory text-inkMain border-2 border-sageDark hover:border-tealMain sm:ml-auto">
+        <span>📊</span> 家长看板
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容容器 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== 视图 1：阶梯闯关地图 ==================== -->
+    <section id="view-map" class="space-y-7 animate-pop">
+      <!-- Stitch 英雄探险横幅 -->
+      <div class="montessori-card relative overflow-hidden bg-gradient-to-br from-ivory via-sage/60 to-tealLight/90 p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div class="pointer-events-none absolute -right-8 -top-8 w-52 h-52 rounded-full bg-tealLight/60 blur-2xl"></div>
+        <div class="relative z-10 flex items-start gap-4">
+          <div class="w-16 h-16 rounded-3xl bg-ivory/90 border-2 border-sageDark flex items-center justify-center text-4xl sm:text-5xl animate-float shrink-0 shadow-xs">🐢</div>
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory/90 border border-sageDark text-tealDark text-xs font-extrabold mb-2">
+              <span>✨ 科学减负秘籍</span>
+              <span>· 81格变45句核心口诀</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-inkMain">欢迎来到乘法奇趣岛，小探险家！</h2>
+            <p class="text-sm sm:text-base text-inkMuted mt-1 leading-relaxed">
+              不用死记硬背！我们先从最简单的 <b class="text-inkMain">1、5、2</b> 出发，学会<b class="text-inkMain">手指魔法</b>与<b class="text-inkMain">方阵旋转交换律</b>，轻松拿下整座岛屿！
+            </p>
+          </div>
+        </div>
+        <div class="relative z-10 flex flex-wrap gap-2.5 w-full md:w-auto shrink-0">
+          <button onclick="quickStartRecommended()" class="btn-chunky-amber px-6 py-3.5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 w-full md:w-auto">
+            <span>▶</span> 继续推荐闯关
+          </button>
+        </div>
+      </div>
+
+      <!-- 6大阶梯关卡地图网格 -->
+      <div id="stages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== 视图 2：关卡详情与玩法选择器 ==================== -->
+    <section id="view-stage-hub" class="hidden space-y-6 animate-pop">
+      <div class="flex items-center justify-between">
+        <button onclick="switchMainTab('map')" class="btn-chunky-white px-4 py-2 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+          ← 返回岛屿地图
+        </button>
+        <span id="hub-stage-badge" class="px-3.5 py-1.5 rounded-full bg-amberLight text-amberDark font-bold text-sm"></span>
+      </div>
+
+      <div class="montessori-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <div id="hub-stage-icon" class="w-16 h-16 rounded-3xl bg-sage flex items-center justify-center text-4xl"></div>
+            <div>
+              <h2 id="hub-stage-title" class="text-2xl font-extrabold text-inkMain"></h2>
+              <p id="hub-stage-subtitle" class="text-sm text-inkMuted mt-0.5"></p>
+            </div>
+          </div>
+          <div class="bg-sage/75 rounded-2xl px-4 py-2.5 text-sm font-bold text-tealDark">
+            本关口诀星：<span id="hub-stage-progress">0/0</span> 颗已点亮
+          </div>
+        </div>
+
+        <div class="bg-amberLight/80 border-2 border-amberWarm/40 rounded-2xl p-4 flex items-start gap-3">
+          <div class="text-2xl mt-0.5">💡</div>
+          <div class="space-y-1">
+            <div class="font-extrabold text-amberDark text-sm sm:text-base">岛主巧记小锦囊</div>
+            <p id="hub-stage-tip" class="text-sm sm:text-base text-inkMain leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold text-inkMuted mb-2 flex items-center gap-1.5">
+            <span>👂</span> 点击下方口诀卡片可先听一听发音（金色代表已点亮）：
+          </div>
+          <div id="hub-mantra-pills" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-1"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-extrabold text-inkMain mb-3 flex items-center gap-2">
+          <span>🎮</span> 选择你喜欢的小游戏挑战本关：
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="hub-mode-cards"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：自由游乐场 ==================== -->
+    <section id="view-playground" class="hidden space-y-6 animate-pop">
+      <div class="montessori-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-2xl font-extrabold text-inkMain flex items-center gap-2">
+              <span>🎪</span> 奇趣自由游乐场
+            </h2>
+            <p class="text-sm text-inkMuted mt-1">先选题目范围，再挑一个最喜欢的小游戏随时开玩！</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="playground-stage-select" class="text-sm font-bold text-inkMain whitespace-nowrap">出题范围：</label>
+            <select id="playground-stage-select" class="bg-sage border-2 border-sageDark rounded-2xl px-3.5 py-2 font-bold text-sm text-inkMain focus:outline-none focus:border-tealMain">
+              <option value="all">🌟 全部45句核心口诀</option>
+              <option value="1">🏖️ 第1关：启航沙滩 (1与5)</option>
+              <option value="2">🍊 第2关：双子果园 (2的口诀)</option>
+              <option value="3">🌲 第3关：叠叠森林 (3与4)</option>
+              <option value="4">🖐️ 第4关：指尖秘境 (9与6)</option>
+              <option value="5">🌋 第5关：勇者火山 (7与8攻坚)</option>
+              <option value="mistakes">🎯 我的高频易错拦路虎</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="playground-cards-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 4：互动小游戏运行舞台 ==================== -->
+    <section id="view-game-arena" class="hidden space-y-4 animate-pop">
+      <div class="montessori-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exitGameArena()" class="btn-chunky-white px-3.5 py-1.5 rounded-2xl font-bold text-sm flex items-center gap-1">
+          ← 退出小游戏
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="arena-mode-icon" class="text-xl"></span>
+          <span id="arena-mode-title" class="font-extrabold text-base sm:text-lg text-inkMain"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-sm font-bold text-tealDark bg-sage px-3.5 py-1 rounded-full">
+          <span>进度</span>
+          <span id="arena-q-index">1</span>/<span id="arena-q-total">6</span>
+        </div>
+      </div>
+
+      <div id="arena-stage-box" class="montessori-card p-5 sm:p-7 min-h-[430px] flex flex-col justify-between"></div>
+    </section>
+
+    <!-- ==================== 视图 5：玩法 E 魔法对称探索墙 ==================== -->
+    <section id="view-wall" class="hidden space-y-5 animate-pop">
+      <div class="montessori-card p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-inkMain flex items-center gap-2">
+              <span>🔮</span> 魔法对称探索墙（互动九九乘法表）
+            </h2>
+            <p class="text-sm text-inkMuted mt-0.5">
+              点击任意格子听标准口诀朗读，自动高亮<b>交换律双胞胎算式</b>，右侧看双色推算点阵！
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-sage p-1.5 rounded-2xl self-start">
+            <button id="btn-wall-45" onclick="setWallMode('core45')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-tealMain text-white shadow-sm transition">
+              ✨ 只看45句核心(减负版)
+            </button>
+            <button id="btn-wall-81" onclick="setWallMode('full81')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-inkMain hover:bg-white/60 transition">
+              🧩 完整81格对称表
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 overflow-x-auto pb-2">
+            <div id="wall-matrix-container" class="min-w-[480px] grid grid-cols-9 gap-1.5"></div>
+            <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-inkMuted">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-tealMain inline-block"></span> 当前选中算式</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amberWarm inline-block"></span> 交换律对称算式 (a×b = b×a)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sage border border-tealMain/40 inline-block"></span> 已点亮口诀星</span>
+            </div>
+          </div>
+
+          <div id="wall-detail-panel" class="lg:col-span-5 bg-cream border-2 border-sageDark rounded-3xl p-5 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 6：家长看板 ==================== -->
+    <section id="view-parent" class="hidden space-y-6 animate-pop">
+      <div class="montessori-card p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mistLight text-mistBlue text-xs font-bold mb-1">
+              <span>👨‍👩‍👧 家长与教师教研辅助视角</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-inkMain">学习诊断与口诀掌握热力图</h2>
+            <p class="text-sm text-inkMuted mt-0.5">基于练习正确率、反应时长与遗忘曲线生成的 9×9 熟练度矩阵</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="loadDemoLearningData()" class="btn-chunky-blue px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span>✨</span> 载入演示数据
+            </button>
+            <button onclick="confirmResetData()" class="btn-chunky-white px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm text-coralSoft flex items-center gap-1.5">
+              <span>↺</span> 重置学习记录
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="bg-sage/65 rounded-2xl p-3.5">
+            <div class="text-xs text-inkMuted font-bold">已熟练掌握口诀</div>
+            <div class="text-2xl font-extrabold text-tealDark mt-1"><span id="p-stat-mastered">0</span> <span class="text-sm font-normal">/ 45句</span></div>
+          </div>
+          <div class="bg-amberLight/75 rounded-2xl p-3.5">
+            <div class="text-xs text-inkMuted font-bold">累计互动答题</div>
+            <div class="text-2xl font-extrabold text-amberDark mt-1"><span id="p-stat-attempts">0</span> <span class="text-sm font-normal">次</span></div>
+          </div>
+          <div class="bg-mistLight/85 rounded-2xl p-3.5">
+            <div class="text-xs text-inkMuted font-bold">总体正确率</div>
+            <div class="text-2xl font-extrabold text-mistBlue mt-1"><span id="p-stat-accuracy">--</span></div>
+          </div>
+          <div class="bg-coralLight/85 rounded-2xl p-3.5">
+            <div class="text-xs text-inkMuted font-bold">待攻克“拦路虎”</div>
+            <div class="text-2xl font-extrabold text-coralSoft mt-1"><span id="p-stat-weak">0</span> <span class="text-sm font-normal">句</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 montessori-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-extrabold text-lg text-inkMain">9×9 口诀熟练度热力矩阵</h3>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#4DA38B] inline-block"></span> 熟练</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#F0B865] inline-block"></span> 巩固中</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#E88B72] inline-block"></span> 高频易错</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#E6ECE8] inline-block"></span> 未探索</span>
+            </div>
+          </div>
+          <p class="text-xs text-inkMuted mb-3">💡 点击任意方格，右侧可查看该口诀的练习次数、反应时长与亲子辅导建议：</p>
+          <div class="overflow-x-auto pb-2">
+            <div id="parent-heatmap-grid" class="min-w-[440px] grid grid-cols-9 gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div id="parent-cell-inspector" class="montessori-card p-5"></div>
+
+          <div class="montessori-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-lg text-inkMain flex items-center gap-2">
+                <span>🐯</span> 高频易错“拦路虎”清单
+              </h3>
+              <button onclick="startSpecialMistakeTraining()" class="btn-chunky-amber px-3.5 py-2 rounded-xl font-extrabold text-xs flex items-center gap-1">
+                <span>⚡</span> 一键开启错题特训
+              </button>
+            </div>
+            <div id="parent-mistake-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 温和错题拆解小锦囊弹窗 ==================== -->
+  <div id="gentle-hint-modal" class="fixed inset-0 z-50 hidden bg-inkMain/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border-4 border-amberWarm/60 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-xl space-y-4 animate-pop">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-coralLight flex items-center justify-center text-2xl shrink-0">🤗</div>
+        <div>
+          <div class="text-xs font-extrabold text-coralSoft tracking-wider">没关系，我们一起拆一拆！</div>
+          <h3 id="hint-modal-title" class="text-xl font-extrabold text-inkMain">巧记拆解小锦囊</h3>
+        </div>
+      </div>
+
+      <div class="bg-ivory border-2 border-sageDark rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="hint-modal-mantra" class="text-lg font-extrabold text-tealDark"></span>
+          <button id="hint-modal-speak-btn" class="px-3 py-1 rounded-xl bg-tealLight text-tealDark text-xs font-bold flex items-center gap-1">
+            🔊 听口诀
+          </button>
+        </div>
+        <p id="hint-modal-decompose" class="text-sm sm:text-base font-bold text-amberDark bg-amberLight/70 px-3 py-2 rounded-xl"></p>
+        <p id="hint-modal-mnemonic" class="text-xs sm:text-sm text-inkMuted"></p>
+
+        <div class="pt-1">
+          <div class="text-xs font-bold text-inkMuted mb-1.5" id="hint-modal-grid-caption">用熟悉口诀分色推算图示：</div>
+          <div id="hint-modal-visual-grid" class="bg-cream rounded-2xl p-3 flex flex-col items-center justify-center overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <button onclick="closeGentleHintModal()" class="btn-chunky-teal w-full py-3.5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2">
+        <span>✨ 我明白啦，再试一次！</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 关卡/回合结算庆祝弹窗 ==================== -->
+  <div id="round-complete-modal" class="fixed inset-0 z-50 hidden bg-inkMain/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream border-4 border-tealMain/50 rounded-3xl max-w-md w-full p-6 shadow-xl text-center space-y-4 animate-pop">
+      <div class="text-6xl animate-float">🎉</div>
+      <h3 id="complete-modal-title" class="text-2xl font-extrabold text-inkMain">太棒啦！探险完成！</h3>
+      <p id="complete-modal-desc" class="text-sm sm:text-base text-inkMuted"></p>
+      <div id="complete-modal-stars" class="bg-ivory border-2 border-sageDark rounded-2xl p-4 text-sm font-bold text-tealDark space-y-1"></div>
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="replayCurrentGame()" class="btn-chunky-amber flex-1 py-3 rounded-2xl font-extrabold text-base">
+          🔄 再玩一局
+        </button>
+        <button onclick="closeCompleteAndBack()" class="btn-chunky-teal flex-1 py-3 rounded-2xl font-extrabold text-base">
+          🏝️ 返回基地
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 自定义确认弹窗 / 轻提示 Toast ==================== -->
+  <div id="custom-confirm-modal" class="fixed inset-0 z-50 hidden bg-inkMain/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory border-2 border-sageDark rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4 animate-pop">
+      <h3 id="confirm-modal-title" class="text-lg font-extrabold text-inkMain">确认操作</h3>
+      <p id="confirm-modal-msg" class="text-sm text-inkMuted"></p>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeCustomConfirm()" class="btn-chunky-white flex-1 py-2.5 rounded-2xl font-bold text-sm">取消</button>
+        <button id="confirm-modal-ok-btn" class="btn-chunky-amber flex-1 py-2.5 rounded-2xl font-bold text-sm">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-inkMain text-white px-5 py-2.5 rounded-2xl shadow-lg text-sm font-bold flex items-center gap-2">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- 宁静蒙氏页脚 -->
+  <footer class="max-w-6xl w-full mx-auto px-6 py-6 mt-4 border-t border-sageDark/70 text-center text-xs text-inkMuted">
+    《乘法奇趣岛》 · 蒙台梭利数学启蒙理念：从具象感知到抽象规律，保护孩子的好奇心与专注力 · 建议每日轻松练习 5~10 分钟
+  </footer>
+
+  <script>
+    // Crisp Inline SVG Icons (Zero Font Awesome CDN Dependency)
+    const SVG_ICONS = {
+      volOn: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      volOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#637C75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>`,
+      musicOn: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      musicOff: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#637C75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`
+    };
+
+    const CORE_MANTRAS = [
+      { id: "1x1", a: 1, b: 1, product: 1,  mantra: "一一得一", stageId: 1, difficulty: 1, mnemonic: "1个1就是它自己，独一无二小海星！", decomposeTip: "1个1就是 1" },
+      { id: "1x2", a: 1, b: 2, product: 2,  mantra: "一二得二", stageId: 1, difficulty: 1, mnemonic: "1乘任何数，还得原来的数。", decomposeTip: "1个2就是 2" },
+      { id: "1x3", a: 1, b: 3, product: 3,  mantra: "一三得三", stageId: 1, difficulty: 1, mnemonic: "1面魔法镜子，照出数字3自己。", decomposeTip: "1个3就是 3" },
+      { id: "1x4", a: 1, b: 4, product: 4,  mantra: "一四得四", stageId: 1, difficulty: 1, mnemonic: "1乘4等于4，像小汽车有4个轮子。", decomposeTip: "1个4就是 4" },
+      { id: "1x5", a: 1, b: 5, product: 5,  mantra: "一五得五", stageId: 1, difficulty: 1, mnemonic: "一只小手5根手指头！", decomposeTip: "1个5就是 5" },
+      { id: "1x6", a: 1, b: 6, product: 6,  mantra: "一六得六", stageId: 1, difficulty: 1, mnemonic: "1乘6还是6，一颗骰子6个面。", decomposeTip: "1个6就是 6" },
+      { id: "1x7", a: 1, b: 7, product: 7,  mantra: "一七得七", stageId: 1, difficulty: 1, mnemonic: "1道彩虹7种颜色，一七得七。", decomposeTip: "1个7就是 7" },
+      { id: "1x8", a: 1, b: 8, product: 8,  mantra: "一八得八", stageId: 1, difficulty: 1, mnemonic: "1只小章鱼8条腿，一八得八。", decomposeTip: "1个8就是 8" },
+      { id: "1x9", a: 1, b: 9, product: 9,  mantra: "一九得九", stageId: 1, difficulty: 1, mnemonic: "1乘9得9，1像镜子照出9。", decomposeTip: "1个9就是 9" },
+      { id: "2x5", a: 2, b: 5, product: 10, mantra: "二五一十", stageId: 1, difficulty: 1, mnemonic: "两只小手拍一拍，5+5=10根手指！", decomposeTip: "2个5相加：5 + 5 = 10" },
+      { id: "3x5", a: 3, b: 5, product: 15, mantra: "三五十五", stageId: 1, difficulty: 1, mnemonic: "钟表分针走3大格是15分钟，个位是5！", decomposeTip: "二五一十再加5：10 + 5 = 15" },
+      { id: "4x5", a: 4, b: 5, product: 20, mantra: "四五二十", stageId: 1, difficulty: 1, mnemonic: "两双小手共20，偶数乘5个位都是0！", decomposeTip: "两个10合起来：10 + 10 = 20" },
+      { id: "5x5", a: 5, b: 5, product: 25, mantra: "五五二十五", stageId: 1, difficulty: 1, mnemonic: "5只小手25，五个五跳格子：5,10,15,20,25！", decomposeTip: "四五二十再加5：20 + 5 = 25" },
+      { id: "5x6", a: 5, b: 6, product: 30, mantra: "五六三十", stageId: 1, difficulty: 2, mnemonic: "钟表走半圈6大格，正好30分钟！", decomposeTip: "五五二十五再加5：25 + 5 = 30" },
+      { id: "5x7", a: 5, b: 7, product: 35, mantra: "五七三十五", stageId: 1, difficulty: 2, mnemonic: "单数乘5尾巴是5，30后面加5变35。", decomposeTip: "五六三十再加5：30 + 5 = 35" },
+      { id: "5x8", a: 5, b: 8, product: 40, mantra: "五八四十", stageId: 1, difficulty: 2, mnemonic: "双数8乘5得整十，8的一半是4，就是40！", decomposeTip: "五七三十五再加5：35 + 5 = 40" },
+      { id: "5x9", a: 5, b: 9, product: 45, mantra: "五九四十五", stageId: 1, difficulty: 2, mnemonic: "一节课45分钟，正好9个5分钟！", decomposeTip: "五八四十再加5：40 + 5 = 45" },
+
+      { id: "2x2", a: 2, b: 2, product: 4,  mantra: "二二得四", stageId: 2, difficulty: 1, mnemonic: "两双筷子4根，2+2=4。", decomposeTip: "2个2相加：2 + 2 = 4" },
+      { id: "2x3", a: 2, b: 3, product: 6,  mantra: "二三得六", stageId: 2, difficulty: 1, mnemonic: "两只小三轮车共6个轮子，3+3=6。", decomposeTip: "2个3相加：3 + 3 = 6" },
+      { id: "2x4", a: 2, b: 4, product: 8,  mantra: "二四得八", stageId: 2, difficulty: 1, mnemonic: "两只小狗8条腿，4+4=8。", decomposeTip: "2个4相加：4 + 4 = 8" },
+      { id: "2x6", a: 2, b: 6, product: 12, mantra: "二六十二", stageId: 2, difficulty: 2, mnemonic: "一打鸡蛋两排6个，6+6=12。", decomposeTip: "2个6相加：6 + 6 = 12" },
+      { id: "2x7", a: 2, b: 7, product: 14, mantra: "二七十四", stageId: 2, difficulty: 2, mnemonic: "两周有14天，7+7=14。", decomposeTip: "2个7相加：7 + 7 = 14" },
+      { id: "2x8", a: 2, b: 8, product: 16, mantra: "二八十六", stageId: 2, difficulty: 2, mnemonic: "两只螃蟹16条腿，8+8=16。", decomposeTip: "2个8相加：8 + 8 = 16" },
+      { id: "2x9", a: 2, b: 9, product: 18, mantra: "二九十八", stageId: 2, difficulty: 2, mnemonic: "两个9相加：10+10减2等于18。", decomposeTip: "2个9相加：9 + 9 = 18" },
+
+      { id: "3x3", a: 3, b: 3, product: 9,  mantra: "三三得九", stageId: 3, difficulty: 1, mnemonic: "九宫格三行三列共9格！", decomposeTip: "二三得六再加3：6 + 3 = 9" },
+      { id: "3x4", a: 3, b: 4, product: 12, mantra: "三四十二", stageId: 3, difficulty: 2, mnemonic: "3、4、12，读起来像顺口溜“1、2、3、4”倒过来！", decomposeTip: "2×4=8 再加1个4：8 + 4 = 12" },
+      { id: "3x6", a: 3, b: 6, product: 18, mantra: "三六十八", stageId: 3, difficulty: 3, mnemonic: "二六十二再加6，正好是18。", decomposeTip: "2×6=12 再加1个6：12 + 6 = 18" },
+      { id: "3x7", a: 3, b: 7, product: 21, mantra: "三七二十一", stageId: 3, difficulty: 2, mnemonic: "俗话常说“不管三七二十一”，超好记！", decomposeTip: "2×7=14 再加1个7：14 + 7 = 21" },
+      { id: "3x8", a: 3, b: 8, product: 24, mantra: "三八二十四", stageId: 3, difficulty: 3, mnemonic: "一天24小时，分成3段每段8小时！", decomposeTip: "2×8=16 再加1个8：16 + 8 = 24" },
+      { id: "3x9", a: 3, b: 9, product: 27, mantra: "三九二十七", stageId: 3, difficulty: 3, mnemonic: "3个10是30，减去3就是27（十位2+个位7=9）。", decomposeTip: "2×9=18 再加1个9：18 + 9 = 27" },
+      { id: "4x4", a: 4, b: 4, product: 16, mantra: "四四十六", stageId: 3, difficulty: 2, mnemonic: "正方形棋盘4×4有16格，8+8=16。", decomposeTip: "三四十二再加4：12 + 4 = 16" },
+      { id: "4x6", a: 4, b: 6, product: 24, mantra: "四六二十四", stageId: 3, difficulty: 3, mnemonic: "和“三八二十四”是得数双胞胎，都是24！", decomposeTip: "三六十八再加6：18 + 6 = 24（或 5×6-6=24）" },
+      { id: "4x7", a: 4, b: 7, product: 28, mantra: "四七二十八", stageId: 3, difficulty: 4, mnemonic: "二七十四翻一倍，14+14=28（2月平年4周28天）。", decomposeTip: "五七三十五减1个7：35 - 7 = 28（或 3×7+7=28）" },
+      { id: "4x8", a: 4, b: 8, product: 32, mantra: "四八三十二", stageId: 3, difficulty: 4, mnemonic: "二八十六翻一倍，16+16=32。", decomposeTip: "五八四十减1个8：40 - 8 = 32（或 3×8+8=32）" },
+      { id: "4x9", a: 4, b: 9, product: 36, mantra: "四九三十六", stageId: 3, difficulty: 3, mnemonic: "弯曲左数第4根手指，左边3右边6就是36！", decomposeTip: "4个10减4：40 - 4 = 36（或 5×9-9=36）" },
+
+      { id: "6x6", a: 6, b: 6, product: 36, mantra: "六六三十六", stageId: 4, difficulty: 2, mnemonic: "六六大顺三十六，和四九三十六同得数！", decomposeTip: "五六三十再加1个6：30 + 6 = 36" },
+      { id: "6x7", a: 6, b: 7, product: 42, mantra: "六七四十二", stageId: 4, difficulty: 5, mnemonic: "用5的口诀搭桥：5个7是35，再加1个7是42！", decomposeTip: "5×7 = 35，再加1个7：35 + 7 = 42" },
+      { id: "6x8", a: 6, b: 8, product: 48, mantra: "六八四十八", stageId: 4, difficulty: 5, mnemonic: "尾数小秘密：6×偶数8，个位还是8（五八四十加8得48）！", decomposeTip: "5×8 = 40，再加1个8：40 + 8 = 48" },
+      { id: "6x9", a: 6, b: 9, product: 54, mantra: "六九五十四", stageId: 4, difficulty: 4, mnemonic: "手指魔法弯第6指：左5右4是54（5+4=9）！", decomposeTip: "6个10减6：60 - 6 = 54（或 5×9+9=54）" },
+      { id: "7x9", a: 7, b: 9, product: 63, mantra: "七九六十三", stageId: 4, difficulty: 4, mnemonic: "手指魔法弯第7指：左6右3是63（6+3=9）！", decomposeTip: "7个10减7：70 - 7 = 63" },
+      { id: "8x9", a: 8, b: 9, product: 72, mantra: "八九七十二", stageId: 4, difficulty: 5, mnemonic: "孙悟空八九七十二变！弯第8指左7右2！", decomposeTip: "8个10减8：80 - 8 = 72" },
+      { id: "9x9", a: 9, b: 9, product: 81, mantra: "九九八十一", stageId: 4, difficulty: 2, mnemonic: "西游记九九八十一难！弯第9指左8右1！", decomposeTip: "9个10减9：90 - 9 = 81" },
+
+      { id: "7x7", a: 7, b: 7, product: 49, mantra: "七七四十九", stageId: 5, difficulty: 4, mnemonic: "太上老君炼丹七七四十九天！", decomposeTip: "六七四十二再加7：42 + 7 = 49（或 5×7+14=49）" },
+      { id: "7x8", a: 7, b: 8, product: 56, mantra: "七八五十六", stageId: 5, difficulty: 5, mnemonic: "超顺口连号密码：5、6、7、8 → 五十六 = 七×八！", decomposeTip: "5×8 = 40，2×8 = 16，合起来 40 + 16 = 56" },
+      { id: "8x8", a: 8, b: 8, product: 64, mantra: "八八六十四", stageId: 5, difficulty: 4, mnemonic: "国际象棋棋盘8行8列，一共64个格子！", decomposeTip: "七八五十六再加8：56 + 8 = 64" }
+    ];
+
+    const WORD_PROBLEMS = [
+      { id: "wp1",  a: 3, b: 5, emoji: "🍡", story: "庙会上每串冰糖葫芦有 5 颗山楂，乐乐买了 3 串，一共有多少颗山楂？", unit: "颗" },
+      { id: "wp2",  a: 5, b: 6, emoji: "🖍️", story: "美术课上每盒水彩笔有 6 支，5 盒水彩笔一共有多少支？", unit: "支" },
+      { id: "wp3",  a: 2, b: 8, emoji: "🦀", story: "沙滩上有 2 只小螃蟹，每只螃蟹有 8 条腿，它们一共有多少条腿？", unit: "条" },
+      { id: "wp4",  a: 2, b: 7, emoji: "📅", story: "一个星期有 7 天，暑假里的 2 个星期一共有多少天？", unit: "天" },
+      { id: "wp5",  a: 3, b: 4, emoji: "🎡", story: "游乐园摩天轮的 3 节车厢里，每节都坐了 4 个小朋友，一共坐了多少人？", unit: "人" },
+      { id: "wp6",  a: 4, b: 4, emoji: "🧱", story: "搭一座小塔需要 4 块积木，朵朵搭了 4 座一样的小塔，一共用了多少块积木？", unit: "块" },
+      { id: "wp7",  a: 3, b: 8, emoji: "🍊", story: "果园里摘了 3 篮橘子，每篮装了 8 个，一共有多少个橘子？", unit: "个" },
+      { id: "wp8",  a: 4, b: 7, emoji: "📖", story: "小宇每天读 4 页绘本故事，坚持读了 7 天，他一共读了多少页？", unit: "页" },
+      { id: "wp9",  a: 4, b: 8, emoji: "🪑", story: "阅读角有 4 张方桌，每张方桌旁摆了 8 把小椅子，一共有多少把小椅子？", unit: "把" },
+      { id: "wp10", a: 6, b: 6, emoji: "🧁", story: "烘焙盘里摆了 6 排纸杯蛋糕，每排有 6 个，一共烤了多少个蛋糕？", unit: "个" },
+      { id: "wp11", a: 6, b: 7, emoji: "🌻", story: "植物园有 6 行向日葵，每行种了 7 棵，一共有多少棵向日葵？", unit: "棵" },
+      { id: "wp12", a: 6, b: 8, emoji: "🥟", story: "奶奶包饺子摆了 6 排，每排整整齐齐放了 8 个，一共有多少个饺子？", unit: "个" },
+      { id: "wp13", a: 6, b: 9, emoji: "⭐", story: "手工课折幸运星，6 个小朋友每人折了 9 颗，大家一共折了多少颗星？", unit: "颗" },
+      { id: "wp14", a: 7, b: 8, emoji: "🌲", story: "森林小火车路过 7 片松树林，每片树林有 8 棵松树，一共有多少棵松树？", unit: "棵" },
+      { id: "wp15", a: 7, b: 7, emoji: "🧩", story: "正方形拼图板每行有 7 块拼图，一共有 7 行，整幅拼图有多少块？", unit: "块" },
+      { id: "wp16", a: 8, b: 8, emoji: "♟️", story: "国际象棋的棋盘有 8 行，每行有 8 个小方格，棋盘上一共有多少个方格？", unit: "个" },
+      { id: "wp17", a: 8, b: 9, emoji: "🎈", story: "六一联欢会挂了 8 束气球，每束有 9 个彩色气球，一共有多少个气球？", unit: "个" },
+      { id: "wp18", a: 5, b: 9, emoji: "⏱️", story: "海豚表演每场需要 9 分钟，连续表演 5 场一共是多少分钟？", unit: "分钟" }
+    ];
+
+    const STAGES_CONFIG = [
+      { id: 1, name: "第1关：启航沙滩", icon: "🏖️", badgeName: "海星启航徽章", subtitle: "1与5的口诀（共17句）· 最有规律的起点", accentBg: "bg-tealLight", tip: "【1的镜子魔法 & 5的手指节拍】1乘任何数都得它自己；5的口诀就像五根手指跳格子：5、10、15、20……得数个位永远是 5 或 0！" },
+      { id: 2, name: "第2关：双子果园", icon: "🍊", badgeName: "成双樱桃徽章", subtitle: "2的成双口诀（新增7句）· 熟悉的双数加倍", accentBg: "bg-amberLight", tip: "【双胞胎加倍法】2乘几，就是把几加两次！比如 2×7 就是 7+7=14，所有得数都是双数（2, 4, 6, 8, 10, 12, 14, 16, 18）。" },
+      { id: 3, name: "第3关：叠叠森林", icon: "🌲", badgeName: "松果方阵徽章", subtitle: "3与4的口诀（新增11句）· 搭积木翻倍推算", accentBg: "bg-sage", tip: "【顺口溜 & 翻倍桥】“三四十二、三七二十一”最好记！遇到4的口诀，可以先算2的口诀再翻一倍（如 2×8=16 → 4×8 就是 16+16=32）。" },
+      { id: 4, name: "第4关：指尖秘境", icon: "🖐️", badgeName: "指尖魔法徽章", subtitle: "9的手指魔法与6的推算（新增7句）", accentBg: "bg-mistLight", tip: "【9的双手魔法】伸出双手手心朝自己，9乘几就弯下左起第几根手指——弯指左边是十位，右边是个位（如弯第6指：左5右4就是54）！6的口诀只需用“5的口诀再加一份”就能秒算！" },
+      { id: 5, name: "第5关：勇者火山", icon: "🌋", badgeName: "火山勇者徽章", subtitle: "7与8终极攻坚（最后3句新口诀 + 高频拦路虎）", accentBg: "bg-coralLight", tip: "【惊喜发现：只剩最后3句啦！】前面学过交换律后，7和8只剩“七七四十九、七八五十六、八八六十四”3句！记住连号密码“5、6、7、8 → 五十六=7×8”，就能轻松登顶！" },
+      { id: 6, name: "第6关：奇趣星空殿", icon: "🌌", badgeName: "星空岛主徽章", subtitle: "45句大综合 + 交换律81题 + 生活微场景应用", accentBg: "bg-amberLight", tip: "【融会贯通大挑战】不管是 6×8 还是 8×6，都用同一句“六八四十八”！把口诀用到买糖葫芦、搭积木、数摩天轮的生活故事里吧！" }
+    ];
+
+    const GAME_MODES_META = [
+      { key: "modeA", name: "果果方阵拼拼乐", tag: "具象理解", icon: "🍓", colorClass: "bg-tealLight/70 border-tealMain/30", btnClass: "btn-chunky-teal", desc: "看水果点阵选算式、亲手涂抹拼出目标行列方阵，旋转方阵直观发现交换律！" },
+      { key: "modeB", name: "海螺回声接龙", tag: "听音辨诀", icon: "🐚", colorClass: "bg-mistLight/80 border-mistBlue/30", btnClass: "btn-chunky-blue", desc: "聆听音乐海螺唱出前半句口诀（如“七八——”），从四个贝壳里找出正确回声！" },
+      { key: "modeC", name: "果篮算式找朋友", tag: "逆向拆解", icon: "🧺", colorClass: "bg-amberLight/80 border-amberWarm/40", btnClass: "btn-chunky-amber", desc: "给出果篮目标得数（如24、18、36），把桌面上所有等于它的乘法双子卡片都找出来！" },
+      { key: "modeD", name: "顺风小火车特训", tag: "轻节奏+应用题", icon: "🚂", colorClass: "bg-sage/85 border-tealMain/30", btnClass: "btn-chunky-teal", desc: "温和进度条不制造焦虑，智能优先复习易错拦路虎，还穿插有趣的岛屿生活故事题！" }
+    ];
+
+    const STORAGE_KEY = "multiplication_wonder_island_v1";
+    let appState = loadAppState();
+    let currentTab = "map";
+    let currentHubStageId = 1;
+    let wallViewMode = "core45";
+    let wallSelected = { r: 6, c: 7 };
+    let parentSelectedCell = { r: 6, c: 7 };
+
+    let gameSession = {
+      mode: "modeA",
+      stagePool: 1,
+      questions: [],
+      qIndex: 0,
+      firstTryCorrectCount: 0,
+      currentQuestionHadMistake: false,
+      questionStartTime: 0,
+      timerInterval: null,
+      arrayRotated: false,
+      interactiveGridR: 0,
+      interactiveGridC: 0,
+      selectedCardsC: new Set()
+    };
+
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      const records = {};
+      CORE_MANTRAS.forEach(m => {
+        records[m.id] = { attempts: 0, correct: 0, wrong: 0, streak: 0, avgTimeMs: 0, lastPracticed: 0 };
+      });
+      return { voiceEnabled: true, sfxEnabled: true, dailyDate: getTodayDateStr(), dailyCount: 0, completedStages: [], records };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        const state = { ...def, ...parsed, records: { ...def.records, ...(parsed.records || {}) } };
+        if (state.dailyDate !== getTodayDateStr()) {
+          state.dailyDate = getTodayDateStr();
+          state.dailyCount = 0;
+        }
+        return state;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveAppState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      refreshHeaderStats();
+    }
+
+    function getMantraByPair(x, y) {
+      const a = Math.min(x, y), b = Math.max(x, y);
+      return CORE_MANTRAS.find(m => m.a === a && m.b === b);
+    }
+
+    function getMantraMasteryStatus(mantraId) {
+      const rec = appState.records[mantraId];
+      if (!rec || rec.attempts === 0) return "unexplored";
+      const acc = rec.correct / rec.attempts;
+      if (rec.wrong >= 2 && (acc < 0.72 || rec.streak < 2)) return "weak";
+      if (rec.correct >= 2 && acc >= 0.8 && rec.streak >= 1) return "mastered";
+      if (acc < 0.6) return "weak";
+      return "learning";
+    }
+
+    function isMantraStarLit(mantraId) {
+      const rec = appState.records[mantraId];
+      return Boolean(rec && rec.correct >= 1 && (rec.streak >= 1 || rec.correct > rec.wrong));
+    }
+
+    function recordMantraAttempt(mantraId, isCorrect, elapsedMs = 3500) {
+      const rec = appState.records[mantraId];
+      if (!rec) return;
+      rec.attempts += 1;
+      const clampedTime = Math.min(Math.max(elapsedMs, 800), 18000);
+      rec.avgTimeMs = rec.attempts === 1 ? clampedTime : Math.round(rec.avgTimeMs * 0.7 + clampedTime * 0.3);
+      rec.lastPracticed = Date.now();
+      if (isCorrect) {
+        rec.correct += 1;
+        rec.streak += 1;
+        if (appState.dailyDate !== getTodayDateStr()) {
+          appState.dailyDate = getTodayDateStr();
+          appState.dailyCount = 0;
+        }
+        appState.dailyCount += 1;
+      } else {
+        rec.wrong += 1;
+        rec.streak = 0;
+      }
+      checkAndUnlockStageBadges();
+      saveAppState();
+    }
+
+    function checkAndUnlockStageBadges() {
+      for (let s = 1; s <= 5; s++) {
+        const stageMantras = CORE_MANTRAS.filter(m => m.stageId === s);
+        const litCount = stageMantras.filter(m => isMantraStarLit(m.id)).length;
+        if (litCount >= Math.ceil(stageMantras.length * 0.7) && !appState.completedStages.includes(s)) {
+          appState.completedStages.push(s);
+        }
+      }
+      const totalLit = CORE_MANTRAS.filter(m => isMantraStarLit(m.id)).length;
+      if (totalLit >= 40 && !appState.completedStages.includes(6)) appState.completedStages.push(6);
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playGentleSfx(type) {
+      if (!appState.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === "click") {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (type === "correct") {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.28);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.075); osc.stop(now + idx * 0.075 + 0.3);
+          });
+        } else if (type === "hint") {
+          [392.0, 440.0].forEach((freq, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.1, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.22);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.11); osc.stop(now + idx * 0.11 + 0.24);
+          });
+        } else if (type === "fanfare") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.42);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.45);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakChinese(text, force = false) {
+      if (!appState.voiceEnabled && !force) return;
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-CN";
+        utter.rate = 0.92;
+        utter.pitch = 1.08;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang && (v.lang.includes("zh-CN") || v.lang.includes("cmn")))
+                     || voices.find(v => v.lang && v.lang.includes("zh"));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleVoice() {
+      appState.voiceEnabled = !appState.voiceEnabled;
+      saveAppState();
+      updateAudioButtonsUI();
+      showToast(appState.voiceEnabled ? "已开启中文口诀朗读 🔊" : "已静音口诀朗读 🔇");
+      if (appState.voiceEnabled) speakChinese("乘法奇趣岛");
+    }
+
+    function toggleSfx() {
+      appState.sfxEnabled = !appState.sfxEnabled;
+      saveAppState();
+      updateAudioButtonsUI();
+      if (appState.sfxEnabled) playGentleSfx("correct");
+      showToast(appState.sfxEnabled ? "已开启温和音效 🎵" : "已关闭音效 🔕");
+    }
+
+    function updateAudioButtonsUI() {
+      document.getElementById("btn-toggle-voice").innerHTML = appState.voiceEnabled ? SVG_ICONS.volOn : SVG_ICONS.volOff;
+      document.getElementById("btn-toggle-sfx").innerHTML = appState.sfxEnabled ? SVG_ICONS.musicOn : SVG_ICONS.musicOff;
+    }
+
+    function refreshHeaderStats() {
+      const litStars = CORE_MANTRAS.filter(m => isMantraStarLit(m.id)).length;
+      const badgeCount = appState.completedStages.length;
+      const daily = appState.dailyCount || 0;
+      const pct = Math.min(100, Math.round((daily / 15) * 100));
+      document.getElementById("stat-stars").textContent = litStars;
+      document.getElementById("stat-badges").textContent = badgeCount;
+      document.getElementById("stat-daily-count").textContent = daily;
+      document.getElementById("stat-daily-bar").style.width = `${pct}%`;
+      document.getElementById("daily-check-icon").textContent = daily >= 15 ? "🌳" : (daily >= 7 ? "🌿" : "🌱");
+    }
+
+    function switchMainTab(tabName) {
+      playGentleSfx("click");
+      stopArenaTimer();
+      currentTab = tabName;
+
+      ["view-map", "view-stage-hub", "view-playground", "view-game-arena", "view-wall", "view-parent"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const tabMap = { map: "tab-btn-map", wall: "tab-btn-wall", playground: "tab-btn-playground", parent: "tab-btn-parent" };
+      Object.entries(tabMap).forEach(([k, btnId]) => {
+        const btn = document.getElementById(btnId);
+        const ml = k === "parent" ? " sm:ml-auto" : "";
+        btn.className = k === tabName
+          ? "nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-tealMain text-white shadow-sm" + ml
+          : "nav-tab-btn px-4 py-2 rounded-full font-bold text-sm flex items-center gap-1.5 transition whitespace-nowrap bg-ivory text-inkMain border-2 border-sageDark hover:border-tealMain" + ml;
+      });
+
+      if (tabName === "map") { renderStagesMap(); document.getElementById("view-map").classList.remove("hidden"); }
+      else if (tabName === "wall") { renderMagicWall(); document.getElementById("view-wall").classList.remove("hidden"); }
+      else if (tabName === "playground") { renderPlayground(); document.getElementById("view-playground").classList.remove("hidden"); }
+      else if (tabName === "parent") { renderParentDashboard(); document.getElementById("view-parent").classList.remove("hidden"); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getStageMantrasPool(stagePoolKey) {
+      if (stagePoolKey === "all" || stagePoolKey === 6 || stagePoolKey === "6") return [...CORE_MANTRAS];
+      if (stagePoolKey === "mistakes") {
+        const weak = CORE_MANTRAS.filter(m => getMantraMasteryStatus(m.id) === "weak" || (appState.records[m.id] && appState.records[m.id].wrong > 0));
+        return weak.length >= 4 ? weak : CORE_MANTRAS.filter(m => m.difficulty >= 4);
+      }
+      const sid = Number(stagePoolKey);
+      if (sid === 5) return CORE_MANTRAS.filter(m => m.stageId === 5 || m.difficulty >= 4);
+      return CORE_MANTRAS.filter(m => m.stageId === sid);
+    }
+
+    function renderStagesMap() {
+      const grid = document.getElementById("stages-grid");
+      grid.innerHTML = "";
+      STAGES_CONFIG.forEach(st => {
+        const stageCoreMantras = st.id === 6
+          ? CORE_MANTRAS
+          : (st.id === 5 ? CORE_MANTRAS.filter(m => m.stageId === 5 || m.difficulty >= 4) : CORE_MANTRAS.filter(m => m.stageId === st.id));
+        const litCount = stageCoreMantras.filter(m => isMantraStarLit(m.id)).length;
+        const totalCount = stageCoreMantras.length;
+        const pct = Math.round((litCount / totalCount) * 100);
+        const hasBadge = appState.completedStages.includes(st.id);
+
+        const card = document.createElement("div");
+        card.className = "montessori-card montessori-card-hover p-5 cursor-pointer flex flex-col justify-between group";
+        card.onclick = () => openStageHub(st.id);
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-14 h-14 rounded-2xl ${st.accentBg} flex items-center justify-center text-3xl group-hover:scale-105 transition">
+                ${st.icon}
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${hasBadge ? 'bg-amberLight text-amberDark' : 'bg-sage text-inkMuted'}">
+                ${hasBadge ? '🏅 ' + st.badgeName : '🌟 待点亮徽章'}
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-inkMain">${st.name}</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed">${st.subtitle}</p>
+          </div>
+          <div class="mt-5 space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold text-inkMain mb-1">
+                <span>口诀星点亮进度</span>
+                <span class="text-tealDark">⭐ ${litCount} / ${totalCount}</span>
+              </div>
+              <div class="w-full h-2.5 bg-sage rounded-full overflow-hidden">
+                <div class="h-full bg-tealMain rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <button class="btn-chunky-teal w-full py-2.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-1.5">
+              <span>登岛探险 →</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function quickStartRecommended() {
+      let targetStage = 1;
+      for (let s = 1; s <= 6; s++) {
+        if (!getStageMantrasPool(s).every(m => isMantraStarLit(m.id))) { targetStage = s; break; }
+      }
+      openStageHub(targetStage);
+    }
+
+    function openStageHub(stageId) {
+      playGentleSfx("click");
+      currentHubStageId = stageId;
+      const st = STAGES_CONFIG.find(x => x.id === stageId);
+      const pool = getStageMantrasPool(stageId);
+      const litCount = pool.filter(m => isMantraStarLit(m.id)).length;
+
+      ["view-map", "view-playground", "view-game-arena", "view-wall", "view-parent"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("view-stage-hub").classList.remove("hidden");
+
+      document.getElementById("hub-stage-icon").textContent = st.icon;
+      document.getElementById("hub-stage-title").textContent = st.name;
+      document.getElementById("hub-stage-subtitle").textContent = st.subtitle;
+      document.getElementById("hub-stage-tip").textContent = st.tip;
+      document.getElementById("hub-stage-progress").textContent = `${litCount} / ${pool.length}`;
+      document.getElementById("hub-stage-badge").textContent = appState.completedStages.includes(stageId)
+        ? `🏅 已获：${st.badgeName}` : `🎯 目标：${st.badgeName}`;
+
+      const pillsBox = document.getElementById("hub-mantra-pills");
+      pillsBox.innerHTML = "";
+      pool.forEach(m => {
+        const lit = isMantraStarLit(m.id);
+        const btn = document.createElement("button");
+        btn.className = `px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 ${
+          lit ? "bg-amberLight border-amberWarm text-amberDark" : "bg-cream border-sageDark text-inkMain hover:border-tealMain"
+        }`;
+        btn.innerHTML = `<span>${lit ? "⭐" : "☆"}</span><span>${m.mantra}</span>`;
+        btn.onclick = () => {
+          playGentleSfx("click");
+          speakChinese(m.mantra, true);
+          showToast(`${m.a}×${m.b}=${m.product} · ${m.mnemonic}`);
+        };
+        pillsBox.appendChild(btn);
+      });
+
+      const modesBox = document.getElementById("hub-mode-cards");
+      modesBox.innerHTML = "";
+      GAME_MODES_META.forEach(gm => {
+        const div = document.createElement("div");
+        div.className = `rounded-3xl border-2 ${gm.colorClass} p-4 flex flex-col justify-between gap-3 shadow-xs`;
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">${gm.icon}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-ivory/90 text-xs font-extrabold text-inkMain">${gm.tag}</span>
+            </div>
+            <h4 class="font-extrabold text-base text-inkMain">${gm.name}</h4>
+            <p class="text-xs text-inkMuted mt-1 leading-relaxed">${gm.desc}</p>
+          </div>
+          <button class="${gm.btnClass} w-full py-2.5 rounded-2xl font-extrabold text-sm">开始挑战</button>
+        `;
+        div.querySelector("button").onclick = () => startGameSession(gm.key, stageId);
+        modesBox.appendChild(div);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPlayground() {
+      const container = document.getElementById("playground-cards-container");
+      container.innerHTML = "";
+      GAME_MODES_META.forEach(gm => {
+        const card = document.createElement("div");
+        card.className = `rounded-3xl border-2 ${gm.colorClass} p-5 flex flex-col justify-between gap-4 shadow-xs`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-4xl">${gm.icon}</span>
+              <span class="px-3 py-1 rounded-full bg-ivory/90 text-xs font-extrabold text-inkMain">${gm.tag}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-inkMain">${gm.name}</h3>
+            <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed">${gm.desc}</p>
+          </div>
+          <button class="${gm.btnClass} w-full py-3 rounded-2xl font-extrabold text-sm">立即开玩</button>
+        `;
+        card.querySelector("button").onclick = () => {
+          startGameSession(gm.key, document.getElementById("playground-stage-select").value);
+        };
+        container.appendChild(card);
+      });
+
+      const wallCard = document.createElement("div");
+      wallCard.className = "rounded-3xl border-2 bg-cream border-sageDark p-5 flex flex-col justify-between gap-4 shadow-xs";
+      wallCard.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-4xl">🔮</span>
+            <span class="px-3 py-1 rounded-full bg-sage text-xs font-extrabold text-tealDark">自由探索</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-inkMain">魔法对称探索墙</h3>
+          <p class="text-xs sm:text-sm text-inkMuted mt-1 leading-relaxed">
+            一键折叠/展开9×9乘法表，点击朗读口诀，高亮对称交换律算式，右侧实时看双色推算点阵！
+          </p>
+        </div>
+        <button onclick="switchMainTab('wall')" class="btn-chunky-white w-full py-3 rounded-2xl font-extrabold text-sm">打开探索墙</button>
+      `;
+      container.appendChild(wallCard);
+    }
+
+    function pickWeightedMantras(pool, count) {
+      const weightedPool = pool.map(m => {
+        const rec = appState.records[m.id] || { attempts: 0, wrong: 0, streak: 0, lastPracticed: 0 };
+        let weight = 10 + m.difficulty * 3;
+        if (rec.attempts === 0) weight += 14;
+        weight += rec.wrong * 18;
+        weight = Math.max(4, weight - rec.streak * 4);
+        if (rec.lastPracticed > 0 && Date.now() - rec.lastPracticed > 600000) weight += 8;
+        return { mantra: m, weight };
+      });
+      const selected = [], temp = [...weightedPool];
+      for (let i = 0; i < count; i++) {
+        if (temp.length === 0) temp.push(...weightedPool);
+        const totalW = temp.reduce((acc, item) => acc + item.weight, 0);
+        let rand = Math.random() * totalW, chosenIdx = 0;
+        for (let j = 0; j < temp.length; j++) {
+          rand -= temp[j].weight;
+          if (rand <= 0) { chosenIdx = j; break; }
+        }
+        selected.push(temp[chosenIdx].mantra);
+        temp.splice(chosenIdx, 1);
+      }
+      return selected;
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startGameSession(modeKey, stagePool) {
+      playGentleSfx("click");
+      stopArenaTimer();
+      const pool = getStageMantrasPool(stagePool);
+      const gmMeta = GAME_MODES_META.find(g => g.key === modeKey);
+      gameSession.mode = modeKey;
+      gameSession.stagePool = stagePool;
+      gameSession.qIndex = 0;
+      gameSession.firstTryCorrectCount = 0;
+      gameSession.questions = buildQuestionsForMode(modeKey, pool, stagePool);
+
+      ["view-map", "view-stage-hub", "view-playground", "view-wall", "view-parent"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("view-game-arena").classList.remove("hidden");
+      document.getElementById("arena-mode-icon").textContent = gmMeta.icon;
+      document.getElementById("arena-mode-title").textContent = gmMeta.name;
+      document.getElementById("arena-q-total").textContent = gameSession.questions.length;
+      renderCurrentArenaQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildQuestionsForMode(modeKey, pool, stagePool) {
+      const totalQ = 6;
+      if (modeKey === "modeA") {
+        const picked = pickWeightedMantras(pool, totalQ);
+        const fruits = ["🍓", "🍊", "🍎", "🍐", "🍑", "🫐", "🍍"];
+        return picked.map((m, idx) => {
+          const swap = Math.random() > 0.5 && m.a !== m.b;
+          return { mantraObj: m, subType: idx % 2 === 0 ? "pickEquation" : "buildGrid", rows: swap ? m.b : m.a, cols: swap ? m.a : m.b, fruit: fruits[idx % fruits.length] };
+        });
+      }
+      if (modeKey === "modeB") {
+        return pickWeightedMantras(pool, totalQ).map(m => {
+          const prefix = m.mantra.slice(0, 2), suffix = m.mantra.slice(2);
+          const distractors = shuffleArray(
+            CORE_MANTRAS.filter(other => other.id !== m.id && other.product !== m.product)
+              .sort((x, y) => Math.abs(x.product - m.product) - Math.abs(y.product - m.product))
+              .slice(0, 8)
+          ).slice(0, 3).map(d => ({ text: d.mantra.slice(2), product: d.product, isCorrect: false }));
+          return { mantraObj: m, prefix, suffix, options: shuffleArray([{ text: suffix, product: m.product, isCorrect: true }, ...distractors]) };
+        });
+      }
+      if (modeKey === "modeC") {
+        const candidateProducts = [...new Set(pool.map(m => m.product))];
+        const multiFactorProducts = [12, 18, 24, 36, 16, 20, 30, 40, 42, 48, 54, 56, 6, 8, 9, 10, 15, 28, 32, 45, 63, 72];
+        const availableTargets = multiFactorProducts.filter(p => candidateProducts.includes(p));
+        const targetsPool = availableTargets.length >= 4 ? availableTargets : candidateProducts;
+        return shuffleArray(targetsPool).slice(0, Math.min(5, targetsPool.length)).map(targetProd => {
+          const matchingMantras = CORE_MANTRAS.filter(m => m.product === targetProd);
+          let correctCards = [];
+          matchingMantras.forEach(m => {
+            correctCards.push({ a: m.a, b: m.b, product: m.product, mantraObj: m, isTarget: true, key: `${m.a}x${m.b}` });
+            if (m.a !== m.b) correctCards.push({ a: m.b, b: m.a, product: m.product, mantraObj: m, isTarget: true, key: `${m.b}x${m.a}` });
+          });
+          if (correctCards.length > 4) correctCards = correctCards.slice(0, 4);
+          const totalCardsCount = correctCards.length >= 4 ? 8 : 6;
+          const distractorCards = shuffleArray(
+            CORE_MANTRAS.filter(m => m.product !== targetProd && Math.abs(m.product - targetProd) <= 18)
+          ).slice(0, totalCardsCount - correctCards.length).map(m => {
+            const swap = Math.random() > 0.5;
+            const ca = swap ? m.b : m.a, cb = swap ? m.a : m.b;
+            return { a: ca, b: cb, product: m.product, mantraObj: m, isTarget: false, key: `${ca}x${cb}` };
+          });
+          return { targetProduct: targetProd, primaryMantra: matchingMantras[0], correctCount: correctCards.length, cards: shuffleArray([...correctCards, ...distractorCards]) };
+        });
+      }
+      return pickWeightedMantras(pool, totalQ).map((m, idx) => {
+        const matchedWP = WORD_PROBLEMS.find(w => (w.a === m.a && w.b === m.b) || (w.a === m.b && w.b === m.a));
+        const useWordProblem = (idx % 2 === 1 && matchedWP) || (stagePool === 6 && matchedWP && Math.random() > 0.35);
+        const swap = Math.random() > 0.5 && m.a !== m.b;
+        const wrongNums = new Set();
+        for (const off of shuffleArray([-m.b, m.b, -m.a, m.a, -2, 2, 4, -4, 6, -6])) {
+          const val = m.product + off;
+          if (val > 0 && val <= 89 && val !== m.product) wrongNums.add(val);
+          if (wrongNums.size >= 3) break;
+        }
+        while (wrongNums.size < 3) {
+          const r = Math.floor(Math.random() * 72) + 4;
+          if (r !== m.product) wrongNums.add(r);
+        }
+        return { mantraObj: m, isWordProblem: Boolean(useWordProblem), wordProblem: useWordProblem ? matchedWP : null, dispA: swap ? m.b : m.a, dispB: swap ? m.a : m.b, options: shuffleArray([m.product, ...Array.from(wrongNums)]) };
+      });
+    }
+
+    function renderCurrentArenaQuestion() {
+      stopArenaTimer();
+      const q = gameSession.questions[gameSession.qIndex];
+      if (!q) { finishGameSession(); return; }
+      gameSession.currentQuestionHadMistake = false;
+      gameSession.questionStartTime = Date.now();
+      gameSession.arrayRotated = false;
+      gameSession.interactiveGridR = 0;
+      gameSession.interactiveGridC = 0;
+      gameSession.selectedCardsC = new Set();
+      document.getElementById("arena-q-index").textContent = gameSession.qIndex + 1;
+      document.getElementById("arena-q-total").textContent = gameSession.questions.length;
+      if (gameSession.mode === "modeA") renderModeA(q);
+      else if (gameSession.mode === "modeB") renderModeB(q);
+      else if (gameSession.mode === "modeC") renderModeC(q);
+      else if (gameSession.mode === "modeD") renderModeD(q);
+    }
+
+    function advanceNextQuestion() {
+      gameSession.qIndex += 1;
+      if (gameSession.qIndex >= gameSession.questions.length) finishGameSession();
+      else renderCurrentArenaQuestion();
+    }
+
+    function exitGameArena() {
+      stopArenaTimer();
+      if (currentTab === "playground") switchMainTab("playground");
+      else if (typeof gameSession.stagePool === "number") openStageHub(gameSession.stagePool);
+      else switchMainTab("map");
+    }
+
+    function renderModeA(q) {
+      const box = document.getElementById("arena-stage-box");
+      const m = q.mantraObj;
+      if (q.subType === "pickEquation") {
+        const distractors = shuffleArray(CORE_MANTRAS.filter(x => x.id !== m.id && Math.abs(x.product - m.product) <= 12)).slice(0, 3);
+        const options = shuffleArray([
+          { label: `${q.rows} × ${q.cols} = ${m.product}`, isCorrect: true },
+          ...distractors.map(d => ({ label: `${d.a} × ${d.b} = ${d.product}`, isCorrect: false }))
+        ]);
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-tealLight text-tealDark text-xs font-extrabold">🍓 看果果方阵选算式</span>
+              <button onclick="rotateModeAArray()" class="btn-chunky-white px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold text-tealDark flex items-center gap-1.5">
+                🔄 旋转方阵看交换律
+              </button>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-inkMain text-center">数一数果盘里的方阵，下面哪个乘法算式是对的？</h3>
+            <div class="bg-cream border-2 border-sageDark rounded-3xl p-4 flex flex-col items-center justify-center space-y-3">
+              <div id="modeA-fruit-array" class="array-rotatable bg-ivory border-2 border-sage rounded-2xl p-3.5 inline-grid gap-1.5 shadow-2xs"></div>
+              <div id="modeA-addition-bridge" class="text-xs sm:text-sm font-extrabold text-tealDark bg-sage px-4 py-1.5 rounded-full"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5" id="modeA-options"></div>
+        `;
+        updateModeAFruitDisplay(q);
+        const optBox = document.getElementById("modeA-options");
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "btn-chunky-white py-3.5 px-4 rounded-2xl font-extrabold text-lg sm:text-xl text-inkMain hover:border-tealMain";
+          btn.textContent = opt.label;
+          btn.onclick = () => {
+            const elapsed = Date.now() - gameSession.questionStartTime;
+            if (opt.isCorrect) {
+              btn.className = "btn-chunky-teal py-3.5 px-4 rounded-2xl font-extrabold text-lg sm:text-xl";
+              playGentleSfx("correct"); speakChinese(m.mantra);
+              if (!gameSession.currentQuestionHadMistake) gameSession.firstTryCorrectCount++;
+              recordMantraAttempt(m.id, !gameSession.currentQuestionHadMistake, elapsed);
+              showToast(`答对啦！${m.mantra} 🌟`);
+              setTimeout(advanceNextQuestion, 1050);
+            } else {
+              gameSession.currentQuestionHadMistake = true;
+              recordMantraAttempt(m.id, false, elapsed);
+              openGentleHintModal(m);
+            }
+          };
+          optBox.appendChild(btn);
+        });
+      } else {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-amberLight text-amberDark text-xs font-extrabold">🧩 动手拼出果果方阵</span>
+              <span class="text-xs font-bold text-inkMuted">💡 提示：点击任意格子即可圈出左上角方阵</span>
+            </div>
+            <div class="text-center space-y-1">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-inkMain">
+                请拼出 <span class="text-tealMain">${q.rows} 行 × ${q.cols} 列</span> 的 ${q.fruit} 方阵
+              </h3>
+              <p class="text-xs sm:text-sm text-inkMuted">（拼成 <b>${q.rows}×${q.cols}</b> 或旋转后的交换律方阵 <b>${q.cols}×${q.rows}</b> 都可以哦！）</p>
+            </div>
+            <div class="flex flex-col items-center justify-center space-y-2.5 py-1">
+              <div id="modeA-build-grid" class="grid grid-cols-9 gap-1 sm:gap-1.5 bg-cream p-3 rounded-3xl border-2 border-sageDark touch-none"></div>
+              <div id="modeA-build-status" class="text-sm font-extrabold text-tealDark bg-sage px-4 py-1.5 rounded-full">
+                当前已选：0 行 × 0 列 = 0 个（点击上方格子开始拼方阵）
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-center mt-3">
+            <button onclick="submitModeAGridBuild()" class="btn-chunky-amber px-8 py-3.5 rounded-2xl font-extrabold text-base sm:text-lg flex items-center gap-2">
+              ✓ 拼好啦，确认方阵！
+            </button>
+          </div>
+        `;
+        const gridEl = document.getElementById("modeA-build-grid");
+        let isPointerDown = false;
+        for (let r = 1; r <= 9; r++) {
+          for (let c = 1; c <= 9; c++) {
+            const cell = document.createElement("button");
+            cell.type = "button"; cell.dataset.r = r; cell.dataset.c = c;
+            cell.className = "w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-ivory border border-sageDark flex items-center justify-center text-sm sm:text-lg transition";
+            cell.onpointerdown = (e) => { e.preventDefault(); isPointerDown = true; updateInteractiveBuildSelection(r, c, q.fruit); };
+            cell.onpointerenter = () => { if (isPointerDown) updateInteractiveBuildSelection(r, c, q.fruit); };
+            gridEl.appendChild(cell);
+          }
+        }
+        window.onpointerup = () => { isPointerDown = false; };
+      }
+    }
+
+    function updateModeAFruitDisplay(q) {
+      const arrEl = document.getElementById("modeA-fruit-array");
+      const bridgeEl = document.getElementById("modeA-addition-bridge");
+      if (!arrEl || !bridgeEl) return;
+      const r = gameSession.arrayRotated ? q.cols : q.rows;
+      const c = gameSession.arrayRotated ? q.rows : q.cols;
+      arrEl.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+      arrEl.innerHTML = "";
+      for (let i = 0; i < r * c; i++) {
+        const sp = document.createElement("span");
+        sp.className = "w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amberLight/75 flex items-center justify-center text-base sm:text-lg";
+        sp.textContent = q.fruit;
+        arrEl.appendChild(sp);
+      }
+      bridgeEl.textContent = `${r} 行 × 每行 ${c} 个：${Array(r).fill(c).join(" + ")} = ${r * c}（${r} 个 ${c} 相加）`;
+    }
+
+    function rotateModeAArray() {
+      playGentleSfx("click");
+      const q = gameSession.questions[gameSession.qIndex];
+      gameSession.arrayRotated = !gameSession.arrayRotated;
+      updateModeAFruitDisplay(q);
+      showToast(`旋转方阵：${q.rows}×${q.cols} = ${q.cols}×${q.rows} = ${q.mantraObj.product}，总数不变！`);
+    }
+
+    function updateInteractiveBuildSelection(r, c, fruit) {
+      playGentleSfx("click");
+      gameSession.interactiveGridR = r; gameSession.interactiveGridC = c;
+      document.querySelectorAll("#modeA-build-grid button").forEach(btn => {
+        const br = Number(btn.dataset.r), bc = Number(btn.dataset.c);
+        if (br <= r && bc <= c) {
+          btn.className = "w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-tealLight border-2 border-tealMain flex items-center justify-center text-sm sm:text-lg scale-105 transition";
+          btn.textContent = fruit;
+        } else {
+          btn.className = "w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-ivory border border-sageDark flex items-center justify-center text-sm sm:text-lg transition";
+          btn.textContent = "";
+        }
+      });
+      const addBridge = r <= 6 ? `（${Array(r).fill(c).join("+")}=${r * c}）` : "";
+      document.getElementById("modeA-build-status").textContent = `当前已选：${r} 行 × ${c} 列 = ${r * c} 个 ${addBridge}`;
+    }
+
+    function submitModeAGridBuild() {
+      const q = gameSession.questions[gameSession.qIndex], m = q.mantraObj;
+      const r = gameSession.interactiveGridR, c = gameSession.interactiveGridC;
+      const elapsed = Date.now() - gameSession.questionStartTime;
+      if (r === 0 || c === 0) { showToast("先点击格子圈出水果方阵哦 🍓"); return; }
+      if ((r === q.rows && c === q.cols) || (r === q.cols && c === q.rows)) {
+        playGentleSfx("correct"); speakChinese(m.mantra);
+        if (!gameSession.currentQuestionHadMistake) gameSession.firstTryCorrectCount++;
+        recordMantraAttempt(m.id, !gameSession.currentQuestionHadMistake, elapsed);
+        showToast(`太棒啦！${r}×${c}=${m.product}，${m.mantra}！`);
+        setTimeout(advanceNextQuestion, 1000);
+      } else {
+        gameSession.currentQuestionHadMistake = true;
+        recordMantraAttempt(m.id, false, elapsed);
+        openGentleHintModal(m);
+      }
+    }
+
+    function renderModeB(q) {
+      const box = document.getElementById("arena-stage-box"), m = q.mantraObj;
+      box.innerHTML = `
+        <div class="space-y-5 text-center">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-mistLight text-mistBlue text-xs font-extrabold">🐚 听海螺唱前半句，选正确回声</span>
+            <span class="text-xs text-inkMuted font-bold">点击大海螺可重听</span>
+          </div>
+          <div class="py-3 flex flex-col items-center justify-center space-y-3">
+            <div class="relative flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-mistLight conch-wave absolute"></div>
+              <button id="btn-conch-speak" class="relative z-10 w-24 h-24 rounded-full bg-mistBlue text-white text-5xl flex items-center justify-center shadow-md hover:scale-105 transition">🐚</button>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-inkMain tracking-wide">
+              “${q.prefix} <span id="modeB-blank" class="inline-block min-w-[92px] border-b-4 border-amberWarm text-tealMain px-2">？</span>”
+            </div>
+            <div class="text-sm font-bold text-inkMuted">对应算式：${m.a} × ${m.b} = ?</div>
+          </div>
+          <div id="modeB-mini-feedback" class="hidden bg-tealLight border-2 border-tealMain/40 rounded-2xl p-3 max-w-md mx-auto animate-pop"></div>
+        </div>
+        <div id="modeB-shells" class="grid grid-cols-2 gap-3.5 mt-4"></div>
+      `;
+      document.getElementById("btn-conch-speak").onclick = () => { playGentleSfx("click"); speakChinese(q.prefix, true); };
+      setTimeout(() => speakChinese(q.prefix), 220);
+
+      const shellsBox = document.getElementById("modeB-shells");
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn-chunky-white py-4 px-4 rounded-3xl font-extrabold text-xl sm:text-2xl text-inkMain flex items-center justify-center gap-2";
+        btn.innerHTML = `<span class="text-2xl">🦪</span><span>${opt.text}</span>`;
+        btn.onclick = () => {
+          const elapsed = Date.now() - gameSession.questionStartTime;
+          if (opt.isCorrect) {
+            btn.className = "btn-chunky-teal py-4 px-4 rounded-3xl font-extrabold text-xl sm:text-2xl flex items-center justify-center gap-2";
+            document.getElementById("modeB-blank").textContent = q.suffix;
+            playGentleSfx("correct"); speakChinese(m.mantra);
+            if (!gameSession.currentQuestionHadMistake) gameSession.firstTryCorrectCount++;
+            recordMantraAttempt(m.id, !gameSession.currentQuestionHadMistake, elapsed);
+            const fb = document.getElementById("modeB-mini-feedback");
+            fb.classList.remove("hidden");
+            fb.innerHTML = `<div class="font-extrabold text-tealDark text-base mb-1">🎵 ${m.mantra}（${m.a}×${m.b}=${m.product}）</div><div class="flex flex-col items-center gap-1">${buildMiniDotHTML(m.a, m.b)}</div>`;
+            setTimeout(advanceNextQuestion, 1400);
+          } else {
+            gameSession.currentQuestionHadMistake = true;
+            recordMantraAttempt(m.id, false, elapsed);
+            openGentleHintModal(m);
+          }
+        };
+        shellsBox.appendChild(btn);
+      });
+    }
+
+    function buildMiniDotHTML(rows, cols) {
+      let html = `<div class="inline-grid gap-1 bg-ivory p-2 rounded-xl" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr))">`;
+      for (let r = 1; r <= rows; r++) {
+        for (let c = 1; c <= cols; c++) {
+          html += `<span class="w-2.5 h-2.5 rounded-full ${r <= 5 ? "bg-tealMain" : "bg-amberWarm"}"></span>`;
+        }
+      }
+      return html + `</div>`;
+    }
+
+    function renderModeC(q) {
+      const box = document.getElementById("arena-stage-box");
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-amberLight text-amberDark text-xs font-extrabold">🧺 逆向拆解：找出所有得数相同的朋友卡</span>
+            <span class="text-xs sm:text-sm font-extrabold text-tealDark">已找到：<span id="modeC-found-count">0</span> / ${q.correctCount} 张</span>
+          </div>
+          <div class="bg-amberLight/80 border-2 border-amberWarm/50 rounded-3xl p-4 text-center space-y-1">
+            <div class="text-sm font-bold text-amberDark">🧺 神奇果篮的目标得数是</div>
+            <div class="text-4xl sm:text-5xl font-extrabold text-inkMain">${q.targetProduct}</div>
+            <p class="text-xs sm:text-sm text-inkMuted">请把下面桌面上所有结果等于 <b>${q.targetProduct}</b> 的乘法卡片都装进果篮！（别忘了交换律双胞胎卡片哦）</p>
+          </div>
+          <div id="modeC-cards-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"></div>
+        </div>
+        <div id="modeC-pair-banner" class="mt-4 text-center text-xs sm:text-sm font-bold text-tealDark min-h-[24px]"></div>
+      `;
+      const grid = document.getElementById("modeC-cards-grid");
+      q.cards.forEach(card => {
+        const btn = document.createElement("button");
+        btn.className = "btn-chunky-white py-5 px-3 rounded-3xl font-extrabold text-xl sm:text-2xl text-inkMain flex flex-col items-center justify-center gap-1";
+        btn.innerHTML = `<span>${card.a} × ${card.b}</span><span class="text-xs font-normal text-inkMuted">点击装入果篮</span>`;
+        btn.onclick = () => {
+          if (gameSession.selectedCardsC.has(card.key)) return;
+          const elapsed = Date.now() - gameSession.questionStartTime;
+          if (card.isTarget) {
+            gameSession.selectedCardsC.add(card.key);
+            playGentleSfx("correct"); speakChinese(card.mantraObj.mantra);
+            btn.className = "btn-chunky-teal py-5 px-3 rounded-3xl font-extrabold text-xl sm:text-2xl flex flex-col items-center justify-center gap-1";
+            btn.innerHTML = `<span>${card.a} × ${card.b} = ${card.product}</span><span class="text-xs font-bold text-tealLight">✓ ${card.mantraObj.mantra}</span>`;
+            const foundNow = gameSession.selectedCardsC.size;
+            document.getElementById("modeC-found-count").textContent = foundNow;
+            if (card.a !== card.b && gameSession.selectedCardsC.has(`${card.b}x${card.a}`)) {
+              document.getElementById("modeC-pair-banner").textContent = `✨ 配对成功！${card.a}×${card.b} 和 ${card.b}×${card.a} 是交换律双子卡，都用“${card.mantraObj.mantra}”！`;
+            }
+            if (foundNow === q.correctCount) {
+              if (!gameSession.currentQuestionHadMistake) gameSession.firstTryCorrectCount++;
+              recordMantraAttempt(q.primaryMantra.id, !gameSession.currentQuestionHadMistake, elapsed);
+              showToast(`好厉害！等于 ${q.targetProduct} 的 ${q.correctCount} 张朋友卡全部找齐啦！`);
+              setTimeout(advanceNextQuestion, 1300);
+            }
+          } else {
+            gameSession.currentQuestionHadMistake = true;
+            recordMantraAttempt(card.mantraObj.id, false, elapsed);
+            openGentleHintModal(card.mantraObj, `这张卡片 ${card.a}×${card.b} 等于 ${card.product}（不是 ${q.targetProduct} 哦），看看下面怎么推算它：`);
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function stopArenaTimer() {
+      if (gameSession.timerInterval) { clearInterval(gameSession.timerInterval); gameSession.timerInterval = null; }
+    }
+
+    function renderModeD(q) {
+      const box = document.getElementById("arena-stage-box"), m = q.mantraObj;
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold text-inkMuted">
+              <span class="px-3 py-0.5 rounded-full bg-sage text-tealDark font-extrabold">
+                ${q.isWordProblem ? "🏡 奇趣岛生活应用题" : "🚂 顺风小火车特训"}
+              </span>
+              <span id="modeD-train-tip">🚂 小火车平稳行驶中，慢慢想不着急~</span>
+            </div>
+            <div class="w-full h-3 bg-sage rounded-full overflow-hidden p-0.5">
+              <div id="modeD-gentle-bar" class="h-full bg-tealMain rounded-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="bg-cream border-2 border-sageDark rounded-3xl p-5 sm:p-6 text-center space-y-3">
+            ${q.isWordProblem ? `
+              <div class="text-5xl">${q.wordProblem.emoji}</div>
+              <p class="text-base sm:text-xl font-extrabold text-inkMain leading-relaxed max-w-xl mx-auto">${q.wordProblem.story}</p>
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory border border-sageDark text-sm font-bold text-tealDark">
+                <span>列式小帮手：${q.wordProblem.a} × ${q.wordProblem.b} = ? (${q.wordProblem.unit})</span>
+                <button id="modeD-read-story" class="text-tealMain hover:scale-110" title="读题">🔊</button>
+              </div>
+            ` : `
+              <div class="text-xs font-bold text-inkMuted">算一算，选出正确的车厢号码：</div>
+              <div class="text-4xl sm:text-5xl font-extrabold text-inkMain tracking-wider py-2">${q.dispA} × ${q.dispB} = <span class="text-tealMain">?</span></div>
+            `}
+            <div id="modeD-soft-nudge" class="hidden bg-amberLight border border-amberWarm/50 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-amberDark animate-pop">
+              💡 岛主悄悄话：${m.decomposeTip}
+            </div>
+          </div>
+        </div>
+        <div id="modeD-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"></div>
+      `;
+
+      const readBtn = document.getElementById("modeD-read-story");
+      if (readBtn && q.wordProblem) {
+        readBtn.onclick = () => speakChinese(q.wordProblem.story, true);
+      }
+
+      let remain = 150;
+      gameSession.timerInterval = setInterval(() => {
+        remain -= 1;
+        const bar = document.getElementById("modeD-gentle-bar");
+        if (!bar) { stopArenaTimer(); return; }
+        bar.style.width = `${Math.max(8, Math.round((remain / 150) * 100))}%`;
+        if (remain === 50) { bar.classList.remove("bg-tealMain"); bar.classList.add("bg-amberWarm"); }
+        if (remain <= 0) {
+          stopArenaTimer();
+          const nudge = document.getElementById("modeD-soft-nudge");
+          const tip = document.getElementById("modeD-train-tip");
+          if (nudge) nudge.classList.remove("hidden");
+          if (tip) tip.textContent = "🤗 小火车到站等你啦，看看下方推算小提示吧！";
+        }
+      }, 100);
+
+      const optBox = document.getElementById("modeD-options");
+      q.options.forEach(num => {
+        const btn = document.createElement("button");
+        btn.className = "btn-chunky-white py-4 px-3 rounded-2xl font-extrabold text-2xl text-inkMain";
+        btn.textContent = q.isWordProblem ? `${num} ${q.wordProblem.unit}` : num;
+        btn.onclick = () => {
+          const elapsed = Date.now() - gameSession.questionStartTime;
+          if (num === m.product) {
+            stopArenaTimer();
+            btn.className = "btn-chunky-teal py-4 px-3 rounded-2xl font-extrabold text-2xl";
+            playGentleSfx("correct"); speakChinese(m.mantra);
+            if (!gameSession.currentQuestionHadMistake) gameSession.firstTryCorrectCount++;
+            recordMantraAttempt(m.id, !gameSession.currentQuestionHadMistake, elapsed);
+            showToast(`哐当哐当~ 答对啦！${m.mantra} 🚂`);
+            setTimeout(advanceNextQuestion, 1000);
+          } else {
+            gameSession.currentQuestionHadMistake = true;
+            recordMantraAttempt(m.id, false, elapsed);
+            openGentleHintModal(m);
+          }
+        };
+        optBox.appendChild(btn);
+      });
+    }
+
+    function openGentleHintModal(mantraObj, customLeadText = "") {
+      playGentleSfx("hint");
+      document.getElementById("hint-modal-title").textContent = customLeadText || "没关系，用熟口诀拆一拆就明白啦！";
+      document.getElementById("hint-modal-mantra").textContent = `${mantraObj.a} × ${mantraObj.b} = ${mantraObj.product}（${mantraObj.mantra}）`;
+      document.getElementById("hint-modal-decompose").textContent = `🧩 推算搭桥：${mantraObj.decomposeTip}`;
+      document.getElementById("hint-modal-mnemonic").textContent = `💡 巧记口诀：${mantraObj.mnemonic}`;
+      document.getElementById("hint-modal-speak-btn").onclick = () => speakChinese(mantraObj.mantra, true);
+      const { html, caption } = generateTwoColorDecomposeGridHTML(mantraObj.a, mantraObj.b);
+      document.getElementById("hint-modal-grid-caption").textContent = caption;
+      document.getElementById("hint-modal-visual-grid").innerHTML = html;
+      document.getElementById("gentle-hint-modal").classList.remove("hidden");
+      speakChinese(mantraObj.mantra);
+    }
+
+    function closeGentleHintModal() {
+      playGentleSfx("click");
+      document.getElementById("gentle-hint-modal").classList.add("hidden");
+    }
+
+    function generateTwoColorDecomposeGridHTML(a, b) {
+      let splitRow = a - 1;
+      let caption = `看点阵推算：前 ${a - 1} 行（青绿 ${(a - 1) * b}）+ 最后 1 行（暖杏 ${b}）= ${a * b}`;
+      if (a > 5) {
+        splitRow = 5;
+        caption = `用熟悉的5口诀推算：前 5 行青绿（5×${b}=${5 * b}）+ 剩余 ${a - 5} 行暖杏（${a - 5}×${b}=${(a - 5) * b}）= ${a * b}`;
+      } else if (a === 1) {
+        splitRow = 1;
+        caption = `1 行，一共 ${b} 个圆点：1 × ${b} = ${b}`;
+      }
+      let html = `<div class="inline-flex flex-col gap-1.5">`;
+      for (let r = 1; r <= a; r++) {
+        const isFirst = r <= splitRow;
+        html += `<div class="flex items-center gap-1.5">`;
+        for (let c = 1; c <= b; c++) {
+          html += `<span class="w-4 h-4 sm:w-5 sm:h-5 rounded-lg ${isFirst ? "bg-tealMain border-tealDark/30" : "bg-amberWarm border-amberDark/30"} border inline-block"></span>`;
+        }
+        html += `<span class="text-[11px] font-bold ${isFirst ? 'text-tealDark' : 'text-amberDark'} ml-1">+${b}</span></div>`;
+      }
+      return { html: html + `</div>`, caption };
+    }
+
+    function finishGameSession() {
+      stopArenaTimer();
+      playGentleSfx("fanfare");
+      const litStars = CORE_MANTRAS.filter(m => isMantraStarLit(m.id)).length;
+      document.getElementById("complete-modal-title").textContent = "太棒啦！本轮探险圆满完成！";
+      document.getElementById("complete-modal-desc").textContent = `你完成了 ${gameSession.questions.length} 道趣味挑战，其中 ${gameSession.firstTryCorrectCount} 道一次就想对啦！`;
+      document.getElementById("complete-modal-stars").innerHTML = `
+        <div>⭐ 当前已点亮口诀星：<b>${litStars} / 45</b> 颗</div>
+        <div>🌱 今日微打卡进度：<b>${appState.dailyCount} / 15</b> 题</div>
+      `;
+      document.getElementById("round-complete-modal").classList.remove("hidden");
+    }
+
+    function replayCurrentGame() {
+      document.getElementById("round-complete-modal").classList.add("hidden");
+      startGameSession(gameSession.mode, gameSession.stagePool);
+    }
+
+    function closeCompleteAndBack() {
+      document.getElementById("round-complete-modal").classList.add("hidden");
+      exitGameArena();
+    }
+
+    function setWallMode(mode) {
+      playGentleSfx("click");
+      wallViewMode = mode;
+      const b45 = document.getElementById("btn-wall-45"), b81 = document.getElementById("btn-wall-81");
+      if (mode === "core45") {
+        b45.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-tealMain text-white shadow-sm transition";
+        b81.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-inkMain hover:bg-white/60 transition";
+        if (wallSelected.r > wallSelected.c) wallSelected = { r: wallSelected.c, c: wallSelected.r };
+      } else {
+        b81.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-tealMain text-white shadow-sm transition";
+        b45.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold text-inkMain hover:bg-white/60 transition";
+      }
+      renderMagicWall();
+    }
+
+    function renderMagicWall() {
+      const container = document.getElementById("wall-matrix-container");
+      container.innerHTML = "";
+      const { r: selR, c: selC } = wallSelected;
+      for (let r = 1; r <= 9; r++) {
+        for (let c = 1; c <= 9; c++) {
+          const isMirror = r > c;
+          const m = getMantraByPair(r, c);
+          const isPrimary = (r === selR && c === selC);
+          const isTwin = (r === selC && c === selR && selR !== selC);
+          const lit = isMantraStarLit(m.id);
+          const cell = document.createElement("button");
+          cell.type = "button";
+          if (wallViewMode === "core45" && isMirror) {
+            cell.className = `h-12 rounded-xl border border-dashed text-[11px] font-bold flex flex-col items-center justify-center transition ${
+              isTwin ? "bg-amberLight border-amberWarm text-amberDark scale-105" : "bg-cream/60 border-sageDark/70 text-inkMuted/60 hover:bg-amberLight/40"
+            }`;
+            cell.innerHTML = `<span>${r}×${c}</span><span class="text-[9px]">同${c}×${r}</span>`;
+            cell.onclick = () => { playGentleSfx("click"); wallSelected = { r: c, c: r }; speakChinese(m.mantra); renderMagicWall(); };
+          } else {
+            let styleCls = "bg-ivory border-sageDark text-inkMain hover:border-tealMain";
+            if (lit) styleCls = "bg-sage/85 border-tealMain/40 text-inkMain hover:border-tealMain";
+            if (isTwin) styleCls = "bg-amberWarm border-amberDark text-white shadow-md scale-105";
+            if (isPrimary) styleCls = "bg-tealMain border-tealDark text-white shadow-md scale-105";
+            cell.className = `h-12 rounded-xl border-2 text-xs font-extrabold flex flex-col items-center justify-center transition ${styleCls}`;
+            cell.innerHTML = `<span>${r}×${c}=${m.product}</span><span class="text-[10px] opacity-90 font-normal truncate max-w-full px-1">${m.mantra}</span>`;
+            cell.onclick = () => { playGentleSfx("click"); wallSelected = { r, c }; speakChinese(m.mantra); renderMagicWall(); };
+          }
+          container.appendChild(cell);
+        }
+      }
+      renderWallDetailPanel();
+    }
+
+    function renderWallDetailPanel() {
+      const panel = document.getElementById("wall-detail-panel");
+      const { r, c } = wallSelected;
+      const m = getMantraByPair(r, c);
+      const { html: gridHTML, caption } = generateTwoColorDecomposeGridHTML(m.a, m.b);
+      const exampleWP = WORD_PROBLEMS.find(w => (w.a === m.a && w.b === m.b) || (w.a === m.b && w.b === m.a));
+      panel.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tealLight text-tealDark text-xs font-extrabold mb-1">
+              <span>规范口诀卡</span>
+              ${isMantraStarLit(m.id) ? "<span>⭐ 已点亮</span>" : ""}
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-inkMain">${m.mantra}</h3>
+          </div>
+          <button onclick="speakChinese('${m.mantra}', true)" class="btn-chunky-teal px-3.5 py-2 rounded-2xl text-sm font-extrabold flex items-center gap-1">
+            🔊 朗读
+          </button>
+        </div>
+        <div class="bg-ivory border-2 border-sageDark rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold">
+          <span class="text-tealDark">当前算式：${r} × ${c} = ${m.product}</span>
+          ${r !== c ? `<span class="px-2.5 py-1 rounded-xl bg-amberLight text-amberDark text-xs">🔄 对称交换律：${c} × ${r} = ${m.product}</span>`
+                     : `<span class="px-2.5 py-1 rounded-xl bg-sage text-tealDark text-xs">✨ 正方形叠数方阵</span>`}
+        </div>
+        <div class="bg-ivory border-2 border-sageDark rounded-2xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-inkMuted">${caption}</div>
+          <div class="overflow-x-auto py-1 flex justify-center">${gridHTML}</div>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="bg-amberLight/80 rounded-2xl p-3 text-inkMain"><span class="font-extrabold text-amberDark">💡 巧记锦囊：</span>${m.mnemonic}</div>
+          <div class="bg-sage/75 rounded-2xl p-3 text-inkMain"><span class="font-extrabold text-tealDark">🧩 邻近推算：</span>${m.decomposeTip}</div>
+          ${exampleWP ? `<div class="bg-mistLight/75 rounded-2xl p-3 text-inkMain"><span class="font-extrabold text-mistBlue">${exampleWP.emoji} 生活微场景：</span>${exampleWP.story}（答：${m.product}${exampleWP.unit}）</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderParentDashboard() {
+      let masteredCount = 0, weakCount = 0, totalAttempts = 0, totalCorrect = 0;
+      CORE_MANTRAS.forEach(m => {
+        const rec = appState.records[m.id];
+        totalAttempts += rec.attempts; totalCorrect += rec.correct;
+        const st = getMantraMasteryStatus(m.id);
+        if (st === "mastered") masteredCount++;
+        if (st === "weak") weakCount++;
+      });
+      document.getElementById("p-stat-mastered").textContent = masteredCount;
+      document.getElementById("p-stat-attempts").textContent = totalAttempts;
+      document.getElementById("p-stat-accuracy").textContent = totalAttempts > 0 ? `${Math.round((totalCorrect / totalAttempts) * 100)}%` : "暂无记录";
+      document.getElementById("p-stat-weak").textContent = weakCount;
+
+      const grid = document.getElementById("parent-heatmap-grid");
+      grid.innerHTML = "";
+      for (let r = 1; r <= 9; r++) {
+        for (let c = 1; c <= 9; c++) {
+          const m = getMantraByPair(r, c);
+          const status = getMantraMasteryStatus(m.id);
+          const isSelected = (parentSelectedCell.r === r && parentSelectedCell.c === c);
+          let bgClass = "bg-[#E6ECE8] text-inkMuted";
+          if (status === "mastered") bgClass = "bg-[#4DA38B] text-white";
+          else if (status === "learning") bgClass = "bg-[#F0B865] text-inkMain";
+          else if (status === "weak") bgClass = "bg-[#E88B72] text-white";
+          const btn = document.createElement("button");
+          btn.className = `h-11 rounded-xl text-xs font-extrabold flex flex-col items-center justify-center transition ${bgClass} ${isSelected ? "ring-4 ring-inkMain/40 scale-105 z-10" : "hover:opacity-90"}`;
+          btn.innerHTML = `<span>${r}×${c}</span><span class="text-[10px] opacity-85">${m.product}</span>`;
+          btn.onclick = () => { playGentleSfx("click"); parentSelectedCell = { r, c }; renderParentDashboard(); };
+          grid.appendChild(btn);
+        }
+      }
+      renderParentInspector();
+      renderParentMistakeList();
+    }
+
+    function renderParentInspector() {
+      const box = document.getElementById("parent-cell-inspector");
+      const { r, c } = parentSelectedCell;
+      const m = getMantraByPair(r, c);
+      const rec = appState.records[m.id];
+      const status = getMantraMasteryStatus(m.id);
+      const statusBadgeMap = {
+        mastered: { text: "🟢 熟练掌握", cls: "bg-tealLight text-tealDark" },
+        learning: { text: "🟡 巩固练习中", cls: "bg-amberLight text-amberDark" },
+        weak:     { text: "🟠 高频易错拦路虎", cls: "bg-coralLight text-coralSoft" },
+        unexplored: { text: "⚪ 尚未探索", cls: "bg-sage text-inkMuted" }
+      };
+      const badge = statusBadgeMap[status];
+      const accStr = rec.attempts > 0 ? `${Math.round((rec.correct / rec.attempts) * 100)}%` : "--";
+      const timeStr = rec.attempts > 0 ? `${(rec.avgTimeMs / 1000).toFixed(1)} 秒` : "--";
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold text-inkMuted">口诀单格诊断 (${r}×${c})</span>
+            <h4 class="text-xl font-extrabold text-inkMain">${m.mantra}</h4>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badge.cls}">${badge.text}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-cream rounded-2xl p-3 mb-3">
+          <div><div class="text-[11px] text-inkMuted">练习次数</div><div class="text-base font-extrabold text-inkMain">${rec.attempts} 次</div></div>
+          <div><div class="text-[11px] text-inkMuted">正确率</div><div class="text-base font-extrabold text-tealDark">${accStr}</div></div>
+          <div><div class="text-[11px] text-inkMuted">平均反应</div><div class="text-base font-extrabold text-amberDark">${timeStr}</div></div>
+        </div>
+        <div class="bg-sage/65 rounded-2xl p-3.5 text-xs sm:text-sm space-y-1.5">
+          <div class="font-extrabold text-tealDark">👨‍👩‍👧 亲子辅导建议：</div>
+          <p class="text-inkMain leading-relaxed">
+            ${status === "weak"
+              ? `孩子在这句口诀上容易卡壳。建议不要催促背诵，可摆出水果或积木演示<b>“${m.decomposeTip}”</b>，结合口诀窍门：${m.mnemonic}`
+              : `日常散步或买零食时，可以用生活提问巩固<b>“${m.mantra}”</b>。推算桥梁：${m.decomposeTip}。`}
+          </p>
+        </div>
+      `;
+    }
+
+    function renderParentMistakeList() {
+      const listBox = document.getElementById("parent-mistake-list");
+      const ranked = CORE_MANTRAS
+        .map(m => ({ mantra: m, rec: appState.records[m.id], status: getMantraMasteryStatus(m.id) }))
+        .filter(item => item.rec.wrong > 0 || item.status === "weak")
+        .sort((x, y) => (y.rec.wrong - x.rec.wrong) || (y.mantra.difficulty - x.mantra.difficulty))
+        .slice(0, 5);
+      if (ranked.length === 0) {
+        listBox.innerHTML = `<div class="bg-cream rounded-2xl p-4 text-xs sm:text-sm text-inkMuted text-center">🎉 目前还没有高频错题记录！点击右上角「载入演示数据」可预览完整热力诊断效果，或去闯关岛开始练习吧。</div>`;
+        return;
+      }
+      listBox.innerHTML = "";
+      ranked.forEach((item, idx) => {
+        const acc = item.rec.attempts > 0 ? Math.round((item.rec.correct / item.rec.attempts) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "bg-cream border border-sageDark rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2";
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-coralLight text-coralSoft font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+            <div>
+              <div class="font-extrabold text-sm text-inkMain">${item.mantra.mantra}（${item.mantra.a}×${item.mantra.b}=${item.mantra.product}）</div>
+              <div class="text-[11px] text-inkMuted">${item.mantra.decomposeTip}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-extrabold text-coralSoft">答错 ${item.rec.wrong} 次</div>
+            <div class="text-[11px] text-inkMuted">正确率 ${acc}%</div>
+          </div>
+        `;
+        listBox.appendChild(row);
+      });
+    }
+
+    function startSpecialMistakeTraining() { startGameSession("modeD", "mistakes"); }
+
+    function loadDemoLearningData() {
+      playGentleSfx("correct");
+      const now = Date.now();
+      const classicWeakIds = ["6x7", "7x8", "6x8", "8x9", "4x7"];
+      const learningIds = ["4x8", "7x7", "8x8", "6x9", "7x9", "3x8", "4x6"];
+      const unexploredIds = ["9x9", "4x9"];
+      CORE_MANTRAS.forEach(m => {
+        if (unexploredIds.includes(m.id)) appState.records[m.id] = { attempts: 0, correct: 0, wrong: 0, streak: 0, avgTimeMs: 0, lastPracticed: 0 };
+        else if (classicWeakIds.includes(m.id)) appState.records[m.id] = { attempts: 7, correct: 3, wrong: 4, streak: 0, avgTimeMs: 6800, lastPracticed: now - 300000 };
+        else if (learningIds.includes(m.id)) appState.records[m.id] = { attempts: 4, correct: 3, wrong: 1, streak: 1, avgTimeMs: 4300, lastPracticed: now - 200000 };
+        else appState.records[m.id] = { attempts: 5, correct: 5, wrong: 0, streak: 5, avgTimeMs: 2400, lastPracticed: now - 100000 };
+      });
+      appState.dailyDate = getTodayDateStr();
+      appState.dailyCount = 12;
+      appState.completedStages = [1, 2, 3];
+      checkAndUnlockStageBadges();
+      saveAppState();
+      renderParentDashboard();
+      showToast("已载入演示学习数据，可点击热力图任意方格查看诊断！");
+    }
+
+    function confirmResetData() {
+      openCustomConfirm(
+        "重置全部学习记录",
+        "确定要清空当前点亮的口诀星、徽章与错题热力图记录，从头开始奇趣岛探险吗？",
+        () => {
+          const keepVoice = appState.voiceEnabled, keepSfx = appState.sfxEnabled;
+          appState = createDefaultState();
+          appState.voiceEnabled = keepVoice; appState.sfxEnabled = keepSfx;
+          saveAppState();
+          renderParentDashboard();
+          showToast("已重置学习记录 🌱");
+        }
+      );
+    }
+
+    function openCustomConfirm(title, msg, onConfirm) {
+      playGentleSfx("click");
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-msg").textContent = msg;
+      document.getElementById("confirm-modal-ok-btn").onclick = () => { closeCustomConfirm(); onConfirm(); };
+      document.getElementById("custom-confirm-modal").classList.remove("hidden");
+    }
+
+    function closeCustomConfirm() { document.getElementById("custom-confirm-modal").classList.add("hidden"); }
+
+    let toastTimer = null;
+    function showToast(text, icon = "✨") {
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-text").textContent = text;
+      document.getElementById("toast-box").classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => document.getElementById("toast-box").classList.add("hidden"), 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      updateAudioButtonsUI();
+      refreshHeaderStats();
+      renderStagesMap();
+    });
+  </script>
+</body>
+</html>
